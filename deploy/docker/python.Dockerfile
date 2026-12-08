@@ -6,7 +6,7 @@
 #   non-editable into /opt/venv. No compilers or package managers in the final image.
 # * Runs as an unprivileged user (uid 10001) on a read-only root filesystem (Compose / Helm).
 
-FROM ghcr.io/astral-sh/uv:0.13.9@sha256:d3b601f0c7b118bc1753febf7c41cc80981df678445e0254284eecf84db79a7d AS uv
+FROM ghcr.io/astral-sh/uv:0.13.13@sha256:b22461f453ec935bce4a4c3f81f6a0b108868936a28d19ba268187a561bb27af AS uv
 
 FROM python:3.13-slim-bookworm@sha256:c3f3ace1c09d3d90cb79b17c6a1037282e82df75a8870929b2cbc667ddb7898e AS build
 COPY --from=uv /uv /usr/local/bin/uv
