@@ -4,7 +4,7 @@
 # The browser only talks to this server; /api/v1/* is proxied to the API service, whose
 # address is fixed at build time (Next.js bakes rewrites into the build).
 
-FROM node:26-bookworm-slim@sha256:b822af76043e2656ffc172072036fe0968a3c09a692e4ad05eb9348ad5dbdf4c AS build
+FROM node:26-bookworm-slim@sha256:c54438ba7af5c051f986abcbd084d07111a0c442343f3c27941806a4dddcb57c AS build
 ARG SKYLINE_API_ORIGIN=http://api:8000
 # pnpm, verified against a pinned SHA-512 before installing (matches the registry integrity).
 ARG PNPM_VERSION=12.21.0
@@ -22,7 +22,7 @@ RUN pnpm install --frozen-lockfile --filter @skyline/web
 COPY apps/web ./apps/web
 RUN pnpm --dir apps/web build
 
-FROM node:26-bookworm-slim@sha256:b822af76043e2656ffc172072036fe0968a3c09a692e4ad05eb9348ad5dbdf4c AS web
+FROM node:26-bookworm-slim@sha256:c54438ba7af5c051f986abcbd084d07111a0c442343f3c27941806a4dddcb57c AS web
 # No package managers at runtime (npm's own dependencies show up in image scans).
 RUN rm -rf /usr/local/lib/node_modules/npm /usr/local/lib/node_modules/corepack \
            /usr/local/bin/npm /usr/local/bin/npx /usr/local/bin/corepack /opt/yarn-* \
